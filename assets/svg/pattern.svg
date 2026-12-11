@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="40" viewBox="0 0 96 40" fill="#b27a3e" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <mask id="hueco" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="40">
+      <rect width="96" height="40" fill="#fff"/>
+      <circle cx="48" cy="20" r="10.5" fill="#000"/>
+      <circle cx="48" cy="20" r="7" fill="#fff"/>
+      <circle cx="48" cy="20" r="3.5" fill="#000"/>
+      <path d="M0 9 L5 20 L0 31 L-5 20 Z" fill="#000"/>
+      <path d="M96 9 L101 20 L96 31 L91 20 Z" fill="#000"/>
+    </mask>
+  </defs>
+  <path d="M0 8 L6 0 L12 8 L18 0 L24 8 L30 0 L36 8 L42 0 L48 8 L54 0 L60 8 L66 0 L72 8 L78 0 L84 8 L90 0 L96 8 L96 32 L90 40 L84 32 L78 40 L72 32 L66 40 L60 32 L54 40 L48 32 L42 40 L36 32 L30 40 L24 32 L18 40 L12 32 L6 40 L0 32 Z" mask="url(#hueco)"/>
+</svg>

@@ -1,0 +1,52 @@
+[
+  {
+    "src": "assets/invitaciones/cuadernillo-50-anos.webp",
+    "alt": "cuadernillo 50 anos",
+    "color": "#4f6468",
+    "orientation": "vertical",
+    "ratio": "573 / 756",
+    "title": "",
+    "caption": "",
+    "captionGap": "3rem"
+  },
+  {
+    "src": "assets/invitaciones/invitacion-7-aniversario-casa-cultura-tlalpan.webp",
+    "alt": "invitacion 7 aniversario casa cultura tlalpan",
+    "color": "#2f4d83",
+    "orientation": "square",
+    "ratio": "618 / 633",
+    "title": "",
+    "caption": "",
+    "captionGap": "3rem"
+  },
+  {
+    "src": "assets/invitaciones/invitacion-boda-cantares-8-6.webp",
+    "alt": "invitacion boda cantares 8 6",
+    "color": "#59616f",
+    "orientation": "square",
+    "ratio": "659 / 647",
+    "title": "",
+    "caption": "",
+    "captionGap": "3rem"
+  },
+  {
+    "src": "assets/invitaciones/invitacion-boda-francesa-1998.webp",
+    "alt": "invitacion boda francesa 1998",
+    "color": "clr-pine-green",
+    "orientation": "vertical",
+    "ratio": "782 / 582",
+    "title": "",
+    "caption": "",
+    "captionGap": "3rem"
+  },
+  {
+    "src": "assets/invitaciones/invitacion-patos-ciudad-de-mexico-2001.webp",
+    "alt": "invitacion patos ciudad de mexico 2001",
+    "color": "#97694d",
+    "orientation": "vertical",
+    "ratio": "794 / 923",
+    "title": "",
+    "caption": "",
+    "captionGap": "3rem"
+  }
+]

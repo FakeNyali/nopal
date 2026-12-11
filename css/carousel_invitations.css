@@ -1,0 +1,449 @@
+:root {
+  --clr-golden-ochre: var(--token-golden-ochre, #e4b85d);
+  --clr-bone: var(--clr-bg-02, #ebe4d5);
+  --clr-pine-green: var(--clr-bg-03, #31513b);
+  --clr-terracotta: var(--clr-accent, #bd5538);
+
+  --clr-skeleton: var(--clr-bg-skeleton, #d6d1c3);
+  --clr-cover-text-light: var(--clr-text-03, #ebe4d5);
+  --clr-cover-text-dark: var(--clr-text-01, #20291f);
+  --clr-caption-text: var(--clr-text-01, #20291f);
+  --clr-invite-shadow: rgb(32 41 31 / 24%);
+  --clr-invite-crease: rgb(0 0 0 / 16%);
+  --clr-invite-transparent: transparent;
+
+  --invite-border-mix: 35%;
+  --invite-caption-opacity: 0.85;
+
+  --invite-slide-padding: 2.5rem 0 3rem;
+  --invite-slide-gap: 1.25rem;
+  --invite-edge-width: clamp(56px, 14%, 160px);
+  --invite-edge-width-mobile: 8%;
+  --invite-edge-fade-stop: 10%;
+
+  --invite-width-max: 780px;
+  --invite-width-pct: 74%;
+  --invite-width-mobile: 84%;
+
+  --invite-width-vertical-max: 520px;
+  --invite-width-vertical-pct: 56%;
+  --invite-width-vertical-mobile: 72%;
+
+  --invite-max-height: 62svh;
+  --invite-max-height-mobile: 56svh;
+
+  --invite-radius-lg: 6px;
+  --invite-radius-sm: 3px;
+  --invite-radius-xs: 2px;
+  --invite-inset-frame: 0.8rem;
+  --invite-focus-width: 2px;
+  --invite-focus-offset: 8px;
+  --invite-crease-size: 10%;
+  --invite-half: 50%;
+  --invite-full: 100%;
+  --invite-double: 200%;
+  --invite-zero: 0;
+
+  --invite-title-size: clamp(1.4rem, 3.2vw, 2.6rem);
+  --invite-title-weight: 500;
+  --invite-title-tracking: -0.01em;
+
+  --invite-caption-size: clamp(0.9rem, 1.4vw, 1.05rem);
+  --invite-caption-line-height: 1.45;
+  --invite-caption-max-width: 58ch;
+  --invite-caption-padding-x: 1.5rem;
+
+  --invite-aspect-horizontal: 3 / 2;
+  --invite-aspect-vertical: 2 / 3;
+  --invite-perspective: 1800px;
+  --invite-duration: 800ms;
+  --invite-img-fade-duration: 300ms;
+  --invite-ease: cubic-bezier(0.65, 0, 0.25, 1);
+
+  --invite-ajar-h: -20deg;
+  --invite-hover-h: -30deg;
+  --invite-open-h: -180deg;
+
+  --invite-ajar-v: 20deg;
+  --invite-hover-v: 30deg;
+  --invite-open-v: 180deg;
+
+  --invite-shift-closed: -25%;
+  --invite-perspective-closed: 75%;
+  --invite-shadow-elevation: 0 18px 40px var(--clr-invite-shadow);
+  --invite-z-edge: 2;
+  --invite-opacity-hidden: 0;
+  --invite-opacity-visible: 1;
+}
+
+.invites-wrap {
+  --edge-bg: var(--clr-bg-02, var(--clr-bone));
+  position: relative;
+}
+
+.invites {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-behavior: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.invites::-webkit-scrollbar {
+  display: none;
+}
+
+.invite-slide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--invite-caption-gap, var(--invite-slide-gap));
+  flex: 0 0 var(--invite-full);
+  padding: var(--invite-slide-padding);
+
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.invites-edge {
+  position: absolute;
+  top: var(--invite-zero);
+  bottom: var(--invite-zero);
+  z-index: var(--invite-z-edge);
+  width: var(--invite-edge-width);
+  padding: var(--invite-zero);
+
+  border: var(--invite-zero);
+  -webkit-tap-highlight-color: var(--clr-invite-transparent);
+}
+
+.invites-edge.is-prev {
+  left: var(--invite-zero);
+  background: linear-gradient(to right, var(--edge-bg) var(--invite-edge-fade-stop), var(--clr-invite-transparent));
+  cursor: w-resize;
+}
+
+.invites-edge.is-next {
+  right: var(--invite-zero);
+  background: linear-gradient(to left, var(--edge-bg) var(--invite-edge-fade-stop), var(--clr-invite-transparent));
+  cursor: e-resize;
+}
+
+.invite {
+  --invite-cover: var(--clr-pine-green);
+  --invite-cover-text: var(--clr-cover-text-light);
+  --invite-cover-border: color-mix(in srgb, var(--invite-cover-text) var(--invite-border-mix), var(--clr-invite-transparent));
+
+  position: relative;
+  perspective: var(--invite-perspective);
+  transition: transform var(--invite-duration) var(--invite-ease),
+    perspective-origin var(--invite-duration) var(--invite-ease);
+
+  cursor: pointer;
+  -webkit-tap-highlight-color: var(--clr-invite-transparent);
+}
+
+.invite[data-color="clr-pine-green"] {
+  --invite-cover: var(--clr-pine-green);
+  --invite-cover-text: var(--clr-cover-text-light);
+}
+
+.invite[data-color="clr-terracotta"] {
+  --invite-cover: var(--clr-terracotta);
+  --invite-cover-text: var(--clr-cover-text-light);
+}
+
+.invite[data-color="clr-golden-ochre"] {
+  --invite-cover: var(--clr-golden-ochre);
+  --invite-cover-text: var(--clr-cover-text-dark);
+}
+
+.invite[data-color="clr-bone"] {
+  --invite-cover: var(--clr-bone);
+  --invite-cover-text: var(--clr-cover-text-dark);
+}
+
+.invite[data-color="custom"] {
+  --invite-cover: var(--invite-custom-cover, var(--clr-pine-green));
+  --invite-cover-text: var(--invite-custom-text, var(--clr-cover-text-light));
+}
+
+.invite:focus-visible {
+  outline: var(--invite-focus-width) solid var(--clr-accent, var(--clr-terracotta));
+  outline-offset: var(--invite-focus-offset);
+  border-radius: var(--invite-radius-lg);
+}
+
+.invite-shadow {
+  position: absolute;
+  border-radius: var(--invite-radius-lg);
+  box-shadow: var(--invite-shadow-elevation);
+}
+
+.invite-panel {
+  position: absolute;
+  overflow: hidden;
+  background: var(--clr-skeleton);
+}
+
+.invite-flap {
+  position: absolute;
+  transform-style: preserve-3d;
+  transition: transform var(--invite-duration) var(--invite-ease);
+}
+
+.invite-face {
+  position: absolute;
+  inset: var(--invite-zero);
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.invite img {
+  position: absolute;
+  object-fit: cover;
+  opacity: var(--invite-opacity-hidden);
+  transition: opacity var(--invite-img-fade-duration) ease;
+  user-select: none;
+  pointer-events: none;
+}
+
+.invite.is-loaded img {
+  opacity: var(--invite-opacity-visible);
+}
+
+.invite-cover {
+  display: grid;
+  place-items: center;
+  background: var(--invite-cover);
+  color: var(--invite-cover-text);
+}
+
+.invite-cover::before {
+  content: "";
+  position: absolute;
+  inset: var(--invite-inset-frame);
+  border: 1px solid var(--invite-cover-border);
+  border-radius: var(--invite-radius-xs);
+}
+
+.invite-title {
+  font-family: var(--ff-primary, serif);
+  font-size: var(--invite-title-size);
+  font-style: italic;
+  font-weight: var(--invite-title-weight);
+  letter-spacing: var(--invite-title-tracking);
+  padding-inline: var(--invite-inset-frame);
+  text-align: center;
+  color: var(--invite-cover-text);
+}
+
+.invite-inside {
+  background: var(--clr-skeleton);
+}
+
+.invite-panel::after,
+.invite-inside::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.invite-caption {
+  margin: var(--invite-zero);
+  padding-inline: var(--invite-caption-padding-x);
+  max-width: var(--invite-caption-max-width);
+  text-align: center;
+  font-family: var(--ff-secondary, var(--ff-primary, sans-serif));
+  font-size: var(--invite-caption-size);
+  line-height: var(--invite-caption-line-height);
+  color: var(--clr-caption-text);
+  opacity: var(--invite-caption-opacity);
+}
+
+.invite-caption[hidden],
+.invite-title[hidden] {
+  display: none;
+}
+
+.invite[data-orientation="horizontal"] {
+  --active-ratio: var(--invite-ratio, var(--invite-aspect-horizontal));
+  aspect-ratio: var(--active-ratio);
+  width: min(var(--invite-width-pct),
+      var(--invite-width-max),
+      calc(var(--invite-max-height) * (var(--active-ratio))));
+  perspective-origin: var(--invite-perspective-closed) var(--invite-half);
+  transform: translateX(var(--invite-shift-closed));
+}
+
+.invite[data-orientation="horizontal"].is-open {
+  perspective-origin: var(--invite-half) var(--invite-half);
+  transform: none;
+}
+
+.invite[data-orientation="horizontal"] .invite-shadow {
+  inset: var(--invite-zero) var(--invite-zero) var(--invite-zero) var(--invite-half);
+  transition: left var(--invite-duration) var(--invite-ease);
+}
+
+.invite[data-orientation="horizontal"].is-open .invite-shadow {
+  left: var(--invite-zero);
+}
+
+.invite[data-orientation="horizontal"] .invite-panel {
+  inset: var(--invite-zero) var(--invite-zero) var(--invite-zero) var(--invite-half);
+  border-radius: var(--invite-radius-sm) var(--invite-radius-lg) var(--invite-radius-lg) var(--invite-radius-sm);
+}
+
+.invite[data-orientation="horizontal"] .invite-flap {
+  inset: var(--invite-zero) var(--invite-zero) var(--invite-zero) var(--invite-half);
+  transform-origin: left center;
+  transform: rotateY(var(--invite-ajar-h));
+}
+
+.invite[data-orientation="horizontal"]:not(.is-open):hover .invite-flap,
+.invite[data-orientation="horizontal"]:not(.is-open):focus-visible .invite-flap {
+  transform: rotateY(var(--invite-hover-h));
+}
+
+.invite[data-orientation="horizontal"].is-open .invite-flap {
+  transform: rotateY(var(--invite-open-h));
+}
+
+.invite[data-orientation="horizontal"] img {
+  top: var(--invite-zero);
+  left: var(--invite-zero);
+  width: var(--invite-double);
+  height: var(--invite-full);
+}
+
+.invite[data-orientation="horizontal"] .invite-panel img {
+  left: calc(var(--invite-full) * -1);
+}
+
+.invite[data-orientation="horizontal"] .invite-cover {
+  border-radius: var(--invite-radius-sm) var(--invite-radius-lg) var(--invite-radius-lg) var(--invite-radius-sm);
+}
+
+.invite[data-orientation="horizontal"] .invite-inside {
+  transform: rotateY(var(--invite-open-h));
+  border-radius: var(--invite-radius-lg) var(--invite-radius-sm) var(--invite-radius-sm) var(--invite-radius-lg);
+}
+
+.invite[data-orientation="horizontal"] .invite-panel::after,
+.invite[data-orientation="horizontal"] .invite-inside::after {
+  top: var(--invite-zero);
+  bottom: var(--invite-zero);
+  width: var(--invite-crease-size);
+}
+
+.invite[data-orientation="horizontal"] .invite-panel::after {
+  left: var(--invite-zero);
+  background: linear-gradient(to right, var(--clr-invite-crease), var(--clr-invite-transparent));
+}
+
+.invite[data-orientation="horizontal"] .invite-inside::after {
+  right: var(--invite-zero);
+  background: linear-gradient(to left, var(--clr-invite-crease), var(--clr-invite-transparent));
+}
+
+.invite[data-orientation="vertical"] {
+  --active-ratio: var(--invite-ratio, var(--invite-aspect-vertical));
+  aspect-ratio: var(--active-ratio);
+  width: min(var(--invite-width-vertical-pct),
+      var(--invite-width-vertical-max),
+      calc(var(--invite-max-height) * (var(--active-ratio))));
+  perspective-origin: var(--invite-half) var(--invite-perspective-closed);
+  transform: translateY(var(--invite-shift-closed));
+}
+
+.invite[data-orientation="vertical"].is-open {
+  perspective-origin: var(--invite-half) var(--invite-half);
+  transform: none;
+}
+
+.invite[data-orientation="vertical"] .invite-shadow {
+  inset: var(--invite-half) var(--invite-zero) var(--invite-zero) var(--invite-zero);
+  transition: top var(--invite-duration) var(--invite-ease);
+}
+
+.invite[data-orientation="vertical"].is-open .invite-shadow {
+  top: var(--invite-zero);
+}
+
+.invite[data-orientation="vertical"] .invite-panel {
+  inset: var(--invite-half) var(--invite-zero) var(--invite-zero) var(--invite-zero);
+  border-radius: var(--invite-radius-sm) var(--invite-radius-sm) var(--invite-radius-lg) var(--invite-radius-lg);
+}
+
+.invite[data-orientation="vertical"] .invite-flap {
+  inset: var(--invite-half) var(--invite-zero) var(--invite-zero) var(--invite-zero);
+  transform-origin: top center;
+  transform: rotateX(var(--invite-ajar-v));
+}
+
+.invite[data-orientation="vertical"]:not(.is-open):hover .invite-flap,
+.invite[data-orientation="vertical"]:not(.is-open):focus-visible .invite-flap {
+  transform: rotateX(var(--invite-hover-v));
+}
+
+.invite[data-orientation="vertical"].is-open .invite-flap {
+  transform: rotateX(var(--invite-open-v));
+}
+
+.invite[data-orientation="vertical"] img {
+  top: var(--invite-zero);
+  left: var(--invite-zero);
+  width: var(--invite-full);
+  height: var(--invite-double);
+}
+
+.invite[data-orientation="vertical"] .invite-panel img {
+  top: calc(var(--invite-full) * -1);
+}
+
+.invite[data-orientation="vertical"] .invite-cover {
+  border-radius: var(--invite-radius-sm) var(--invite-radius-sm) var(--invite-radius-lg) var(--invite-radius-lg);
+}
+
+.invite[data-orientation="vertical"] .invite-inside {
+  transform: rotateX(var(--invite-open-v));
+  border-radius: var(--invite-radius-lg) var(--invite-radius-lg) var(--invite-radius-sm) var(--invite-radius-sm);
+}
+
+.invite[data-orientation="vertical"] .invite-panel::after,
+.invite[data-orientation="vertical"] .invite-inside::after {
+  left: var(--invite-zero);
+  right: var(--invite-zero);
+  height: var(--invite-crease-size);
+}
+
+.invite[data-orientation="vertical"] .invite-panel::after {
+  top: var(--invite-zero);
+  background: linear-gradient(to bottom, var(--clr-invite-crease), var(--clr-invite-transparent));
+}
+
+.invite[data-orientation="vertical"] .invite-inside::after {
+  bottom: var(--invite-zero);
+  background: linear-gradient(to top, var(--clr-invite-crease), var(--clr-invite-transparent));
+}
+
+@media (max-width: 700px) {
+  .invite[data-orientation="horizontal"] {
+    width: min(var(--invite-width-mobile),
+        calc(var(--invite-max-height-mobile) * (var(--active-ratio))));
+  }
+
+  .invite[data-orientation="vertical"] {
+    width: min(var(--invite-width-vertical-mobile),
+        calc(var(--invite-max-height-mobile) * (var(--active-ratio))));
+  }
+
+  .invites-edge {
+    width: var(--invite-edge-width-mobile);
+    min-width: var(--invite-zero);
+  }
+}

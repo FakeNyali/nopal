@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nopal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/carousel.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/carousel_invitations.css">
+</head>
+
+<body>
+  <header class="main-header flex-center">
+    <a class="logo" href="#home">nopal</a>
+
+    <nav class="nav-bar flex-center">
+      <a href="#works">Trabajos</a>
+      <a href="#studio">Estudio</a>
+      <a class="nav-contact" href="#contact">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-main">
+        <i class="eyebrow">Serigrafía · Ilustración · Diseño</i>
+        <h1>Hecho a Mano</h1>
+        <p class="hero-description">
+        </p>
+        <a class="button" href="#works">Ver trabajos</a>
+      </div>
+      <div class="hero-art">
+        <div class="sun"></div>
+        <div class="cactus">✳</div>
+      </div>
+    </section>
+
+    <section class="works-section" id="works">
+      <div class="section-heading">
+        <h2>Trabajos</h2>
+      </div>
+      <nav class="work-nav">
+        <a href="#documents">Documentos</a>
+        <a href="#section-cards">Tarjetas</a>
+        <a href="#invitations">Invitaciones</a>
+      </nav>
+      <div class="works">
+        <article class="work" id="documents">
+          <h3>Documentos</h3>
+          <div class="docs" id="docs"></div>
+        </article>
+
+        <article class="work" id="section-cards">
+          <h3>Tarjetas</h3>
+          <div class="cards-grid" id="cards"></div>
+        </article>
+
+        <article class="work" id="invitations">
+          <h3>Invitaciones</h3>
+          <div class="invites" id="invites" tabindex="0"></div>
+        </article>
+      </div>
+    </section>
+
+    <div class="deco-01" aria-hidden="true"></div>
+    <section class="about-section" id="studio">
+      <div class="about-head">
+        <p class="eyebrow">Estudio</p>
+        <h2>Papel, Tinta & Pasión</h2>
+      </div>
+
+      <div class="about-body">
+        <p class="about-lead">
+          Nopal es un estudio pequeño que trabaja el diseño desde el papel:
+          dibujo, color y técnicas mixtas.
+        </p>
+      </div>
+    </section>
+    <div class="deco-01" aria-hidden="true"></div>
+
+    <section class="contact-section" id="contact">
+      <p>
+        ¿Tienes un proyecto en mente? Escríbenos a nuestro
+        <a href="mailto:dobregon@upmh.edu.mx">email</a>.
+      </p>
+
+      <ul class="social">
+        <li><a href="#" rel="noopener">Instagram</a></li>
+        <li><a href="#" rel="noopener">Behance</a></li>
+        <li><a href="#" rel="noopener">WhatsApp</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="main-footer">
+    <a class="logo" href="#home">nopal</a>
+    <p>© 2026 Nopal. Hecho a mano.</p>
+    <a href="#home">Volver arriba</a>
+  </footer>
+  <dialog class="doc-viewer" id="doc-viewer">
+    <img alt="">
+  </dialog>
+  <script src="scripts/carousel.js" defer></script>
+  <script src="scripts/cards.js" defer></script>
+  <script src="scripts/carousel_invitations.js" defer></script>
+</body>
+
+</html>
